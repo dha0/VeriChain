@@ -1,27 +1,23 @@
 /** @type {import('tailwindcss').Config} */
+const scale = (name) =>
+  Object.fromEntries(
+    [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950].map((n) => [n, `rgb(var(--${name}-${n}) / <alpha-value>)`])
+  );
+const brand = scale("brand");
+
 module.exports = {
   darkMode: "class",
-  content: [
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./app/**/*.{js,ts,jsx,tsx,mdx}", "./components/**/*.{js,ts,jsx,tsx,mdx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
-        navy: {
-          900: "#0b1329",
-          800: "#101d3f",
-          700: "#162854",
-        },
-        brand: {
-          blue: "#3b82f6",
-          cyan: "#06b6d4",
-          indigo: "#6366f1",
-          emerald: "#10b981",
-        },
+        // Every "colorful" name points at the one theme color
+        brand, blue: brand, indigo: brand, cyan: brand, sky: brand,
+        purple: brand, violet: brand, teal: brand, navy: brand,
+        slate: scale("n"),
+        // Reserved for real statuses
+        emerald: scale("emerald"), rose: scale("rose"), red: scale("rose"),
+        amber: scale("amber"), yellow: scale("amber"),
       },
     },
   },

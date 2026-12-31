@@ -121,7 +121,7 @@ export default function VerifyPage() {
           <ShieldCheck className="w-4 h-4 text-sky-400" />
           Public Decentralized Ledger Verification
         </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50 tracking-tight">
           Verify Academic Credentials & Certificates
         </h1>
         <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
@@ -130,7 +130,7 @@ export default function VerifyPage() {
       </div>
 
       {/* Query Card */}
-      <div className="glass-panel rounded-3xl p-6 sm:p-8 space-y-6 border border-sky-500/20 bg-slate-900/60 shadow-2xl">
+      <div className="glass-panel rounded-xl p-6 sm:p-8 space-y-6 border border-sky-500/20 bg-slate-900/60">
         {/* Toggle Query Mode */}
         <div className="flex flex-wrap gap-2 border-b border-slate-800 pb-4">
           <button
@@ -141,8 +141,8 @@ export default function VerifyPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "hash"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-950/70 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-950/70 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <Hash className="w-3.5 h-3.5" />
@@ -157,8 +157,8 @@ export default function VerifyPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "credentialId"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-950/70 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-950/70 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <FileCheck className="w-3.5 h-3.5" />
@@ -173,8 +173,8 @@ export default function VerifyPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "file"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-950/70 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-950/70 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <Upload className="w-3.5 h-3.5" />
@@ -196,7 +196,7 @@ export default function VerifyPage() {
                   placeholder="e.g. 0x4a9b2f8c1d3e... (found on verified PDF report or QR code)"
                   value={hashInput}
                   onChange={(e) => setHashInput(e.target.value)}
-                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
+                  className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-50 focus:outline-none focus:border-sky-500 font-mono"
                 />
               </div>
               <p className="text-[11px] text-slate-500 mt-1">
@@ -217,7 +217,7 @@ export default function VerifyPage() {
                 placeholder="e.g. 1, 2, 3..."
                 value={credIdInput}
                 onChange={(e) => setCredIdInput(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-sky-500 font-mono"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-4 py-3 text-xs sm:text-sm text-slate-50 focus:outline-none focus:border-sky-500 font-mono"
               />
               <p className="text-[11px] text-slate-500 mt-1">
                 Enter the unique integer identifier assigned during on-chain institutional minting.
@@ -264,7 +264,7 @@ export default function VerifyPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full py-3 rounded-xl bg-gradient-to-r from-sky-600 via-indigo-600 to-blue-600 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:opacity-95 transition-all shadow-lg shadow-sky-600/25 disabled:opacity-50"
+            className="w-full py-3 rounded-xl text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 hover:opacity-95 transition-all disabled:opacity-50 bg-brand-600"
           >
             {isLoading ? (
               <>
@@ -293,15 +293,15 @@ export default function VerifyPage() {
 
         {/* Verification Success Result Card */}
         {result && (
-          <div className="p-6 rounded-2xl bg-slate-950/90 border border-emerald-500/30 space-y-5 shadow-xl animate-in fade-in duration-200">
+          <div className="p-6 rounded-2xl bg-slate-950/90 border border-indigo-500/30 space-y-5 animate-in fade-in duration-200">
             {/* Top Validity Badge */}
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-800 pb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center">
+                <div className="w-10 h-10 rounded-xl bg-indigo-500/20 border border-indigo-500/40 text-indigo-400 flex items-center justify-center">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-white flex items-center gap-2">
+                  <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
                     <span>{result.valid ? "Cryptographically Valid Academic Record" : "Invalid / Revoked Record"}</span>
                   </h3>
                   <p className="text-xs text-slate-400">Anchored to Ethereum Smart Contract Ledger</p>
@@ -311,7 +311,7 @@ export default function VerifyPage() {
               <div>
                 {result.status === "active" ? (
                   <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    <span className="w-2 h-2 rounded-full bg-indigo-400 animate-pulse" />
                     Active Ledger Record
                   </span>
                 ) : result.status === "superseded" ? (
@@ -333,7 +333,7 @@ export default function VerifyPage() {
                   <Building2 className="w-3.5 h-3.5 text-sky-400" />
                   Issuing / Reviewing Institution
                 </span>
-                <p className="font-bold text-white text-sm">{result.collegeName}</p>
+                <p className="font-bold text-slate-50 text-sm">{result.collegeName}</p>
                 <p className="text-slate-400 font-mono text-[11px]">Code: {result.collegeCode}</p>
               </div>
 
@@ -342,7 +342,7 @@ export default function VerifyPage() {
                   <FileText className="w-3.5 h-3.5 text-indigo-400" />
                   Document Type
                 </span>
-                <p className="font-bold text-white text-sm">{result.documentType}</p>
+                <p className="font-bold text-slate-50 text-sm">{result.documentType}</p>
                 <p className="text-slate-400 text-[11px]">Official Credential Record</p>
               </div>
 
@@ -351,7 +351,7 @@ export default function VerifyPage() {
                   <Layers className="w-3.5 h-3.5 text-cyan-400" />
                   Document Version
                 </span>
-                <p className="font-bold text-white text-sm">Version {result.version}</p>
+                <p className="font-bold text-slate-50 text-sm">Version {result.version}</p>
                 <p className="text-slate-400 text-[11px]">
                   {result.status === "active" ? "Current official active version" : "Historical archived snapshot"}
                 </p>
@@ -362,7 +362,7 @@ export default function VerifyPage() {
                   <Calendar className="w-3.5 h-3.5 text-amber-400" />
                   Ledger Commitment Date
                 </span>
-                <p className="font-bold text-white text-sm">
+                <p className="font-bold text-slate-50 text-sm">
                   {new Date(result.date).toLocaleDateString("en-US", {
                     month: "long",
                     day: "numeric",

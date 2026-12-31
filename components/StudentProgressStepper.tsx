@@ -12,10 +12,10 @@ export interface ProgressStep {
 }
 
 const circleStyles: Record<StepState, string> = {
-  complete: "bg-emerald-500 border-emerald-300 shadow-emerald-500/40",
-  current: "bg-indigo-500 border-indigo-300 shadow-indigo-500/50 animate-pulse",
+  complete: "bg-emerald-500 border-emerald-300",
+  current: "bg-indigo-500 border-indigo-300 animate-pulse",
   pending: "bg-slate-700 border-slate-500 shadow-transparent",
-  error: "bg-rose-500 border-rose-300 shadow-rose-500/40",
+  error: "bg-rose-500 border-rose-300",
 };
 
 const labelStyles: Record<StepState, string> = {
@@ -56,7 +56,7 @@ export function StudentProgressStepper({ steps }: { steps: ProgressStep[] }) {
               className="group relative z-10 flex flex-col items-center gap-1.5 focus:outline-none"
             >
               <span
-                className={`block h-[18px] w-[18px] rounded-full border-2 shadow-md transition-transform group-hover:scale-125 ${circleStyles[step.state]}`}
+                className={`block h-[18px] w-[18px] rounded-full border-2 shadow-md transition-transform ${circleStyles[step.state]}`}
               />
               <span className={`text-[10px] font-semibold leading-tight px-1 ${labelStyles[step.state]}`}>
                 {step.label}

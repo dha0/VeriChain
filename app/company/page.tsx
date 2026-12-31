@@ -383,29 +383,29 @@ export default function CompanyPage() {
 
   return (
     <RoleGuard allowedRoles={["company", "admin"]} portalName="Company Recruiter Portal">
-      <div className="space-y-8 rounded-3xl p-2 sm:p-4 bg-gradient-to-b from-emerald-950/20 via-slate-950/60 to-slate-950">
+      <div className="space-y-8 rounded-xl">
         {/* Workflow Process Stepper */}
         <ProcessStepper state={stepperState} />
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-emerald-900/30 pb-6">
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-indigo-900/30 pb-6">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold uppercase tracking-wider">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold uppercase tracking-wider">
               <Briefcase className="w-3.5 h-3.5" />
               Corporate Recruiter Verification Terminal
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-50">
               {currentCompName}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400">
-              Corporate Code: <span className="font-mono text-emerald-300 font-bold">{currentCompCode}</span> | Decentralized Candidate Verification Console
+              Corporate Code: <span className="font-mono text-brand-300 font-bold">{currentCompCode}</span> | Decentralized Candidate Verification Console
             </p>
           </div>
 
           <button
             onClick={loadCompanyData}
             disabled={isLoading}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-emerald-800/40 text-xs text-emerald-300 hover:text-white transition-all shadow-md hover:border-emerald-500"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-indigo-800/40 text-xs text-indigo-300 hover:text-slate-50 transition-all shadow-md hover:border-indigo-500"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
             Refresh Telemetry
@@ -433,13 +433,13 @@ export default function CompanyPage() {
         )}
 
         {/* SEARCH MODE 1: Candidate Search by Name or USN with Visual Analytics & Charts */}
-        <div className="glass-panel rounded-3xl p-6 space-y-4 border border-emerald-500/20 shadow-xl bg-slate-900/60">
-          <div className="border-b border-emerald-900/30 pb-3">
-            <span className="text-[10px] font-mono font-bold text-emerald-400 uppercase tracking-widest px-2 py-0.5 rounded bg-emerald-500/10">
+        <div className="glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60">
+          <div className="border-b border-indigo-900/30 pb-3">
+            <span className="text-[10px] font-mono font-bold text-indigo-400 uppercase tracking-widest px-2 py-0.5 rounded bg-indigo-500/10">
               Recruiter Audit Mode 1
             </span>
-            <h2 className="text-base font-bold text-white flex items-center gap-2 mt-2">
-              <Search className="w-4 h-4 text-emerald-400" />
+            <h2 className="text-base font-bold text-slate-50 flex items-center gap-2 mt-2">
+              <Search className="w-4 h-4 text-indigo-400" />
               Candidate Search by Student Name or USN (with Summary Charts)
             </h2>
             <p className="text-xs text-slate-400 mt-1">
@@ -456,13 +456,13 @@ export default function CompanyPage() {
                 placeholder="Enter Candidate USN or Full Name"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:border-emerald-500 font-sans"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-50 focus:border-indigo-500 font-sans"
               />
             </div>
             <button
               type="submit"
               disabled={isSearching}
-              className="bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-2 shrink-0"
+              className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shrink-0"
             >
               {isSearching ? "Searching Ledger..." : "Search Candidate Dossier"}
             </button>
@@ -481,12 +481,12 @@ export default function CompanyPage() {
         </div>
 
         {/* AUDIT MODE 2: Cryptographic Document Tamper Detection */}
-        <div className="glass-panel rounded-3xl p-6 space-y-4 border border-emerald-500/20 shadow-xl bg-slate-900/60">
-          <div className="border-b border-emerald-900/30 pb-3">
+        <div className="glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60">
+          <div className="border-b border-indigo-900/30 pb-3">
             <span className="text-[10px] font-mono font-bold text-cyan-400 uppercase tracking-widest px-2 py-0.5 rounded bg-cyan-500/10">
               Recruiter Audit Mode 2
             </span>
-            <h2 className="text-base font-bold text-white flex items-center gap-2 mt-2">
+            <h2 className="text-base font-bold text-slate-50 flex items-center gap-2 mt-2">
               <FileCheck className="w-4 h-4 text-cyan-400" />
               Cryptographic Document Tamper Detection
             </h2>
@@ -507,7 +507,7 @@ export default function CompanyPage() {
                 placeholder="Enter Credential ID to Verify"
                 value={verifyCredId}
                 onChange={(e) => setVerifyCredId(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-cyan-500 font-mono"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-cyan-500 font-mono"
               />
             </div>
 
@@ -521,7 +521,7 @@ export default function CompanyPage() {
                   accept="application/pdf,image/*,.txt"
                   required
                   onChange={handleDocumentChange}
-                  className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600 file:text-white hover:file:bg-cyan-500 cursor-pointer"
+                  className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-cyan-600 file:text-slate-50 hover:file:bg-cyan-500 cursor-pointer"
                 />
               </div>
             </div>
@@ -541,7 +541,7 @@ export default function CompanyPage() {
             <button
               type="submit"
               disabled={isVerifyingHash || !uploadedHash}
-              className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-cyan-600/25 mt-1"
+              className="w-full bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all mt-1"
             >
               {isVerifyingHash ? "Executing Blockchain Tamper Audit..." : "Execute Cryptographic Tamper Audit"}
             </button>
@@ -551,19 +551,19 @@ export default function CompanyPage() {
         {/* Verification Certificate Receipt */}
         {fullAuditResult && (
           <div
-            className={`rounded-3xl p-6 sm:p-8 space-y-6 border shadow-2xl relative overflow-hidden font-mono ${
+            className={`rounded-xl p-6 sm:p-8 space-y-6 border relative overflow-hidden font-mono ${
               fullAuditResult.isAuthentic
-                ? "border-emerald-500/50 bg-gradient-to-b from-emerald-950/40 via-slate-950 to-slate-950"
-                : "border-rose-500/50 bg-gradient-to-b from-rose-950/40 via-slate-950 to-slate-950"
+                ? "border-emerald-500/50 bg-slate-900"
+                : "border-rose-500/50 bg-slate-900"
             }`}
           >
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-400 tracking-wider">
-                  <Terminal className="w-4 h-4 text-emerald-400" />
+                  <Terminal className="w-4 h-4 text-indigo-400" />
                   <span>OFFICIAL BLOCKCHAIN VERIFICATION RECEIPT</span>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-black text-white mt-1">
+                <h3 className="text-xl sm:text-2xl font-semibold text-slate-50 mt-1">
                   {fullAuditResult.isAuthentic ? "VERIFIED AUTHENTIC" : "CRITICAL FRAUD ALERT: TAMPER DETECTED"}
                 </h3>
               </div>
@@ -605,10 +605,10 @@ export default function CompanyPage() {
         )}
 
         {/* Company Audit Trail */}
-        <div className="glass-panel rounded-3xl p-6 space-y-4 border border-emerald-500/20 shadow-xl bg-slate-900/60">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-emerald-900/30 pb-3">
-            <h3 className="text-base font-bold text-white flex items-center gap-2">
-              <Clock className="w-5 h-5 text-emerald-400" />
+        <div className="glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-indigo-900/30 pb-3">
+            <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
+              <Clock className="w-5 h-5 text-indigo-400" />
               <span>Company Verification Audit Trail ({history.length})</span>
             </h3>
             <span className="text-[11px] text-slate-400 font-mono">
@@ -641,7 +641,7 @@ export default function CompanyPage() {
                       <td className="px-3 py-3 font-sans text-slate-300 font-medium">{h.documentType}</td>
                       <td className="px-3 py-3 font-sans">
                         {h.hashMatched ? (
-                          <span className="text-emerald-400 font-semibold">Matched (100%)</span>
+                          <span className="text-indigo-400 font-semibold">Matched (100%)</span>
                         ) : (
                           <span className="text-rose-400 font-semibold">Tampered / Mismatch</span>
                         )}

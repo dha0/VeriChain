@@ -3,21 +3,38 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 
 type Theme = "dark" | "light";
+export const ACCENTS = ["blue", "teal", "violet", "graphite"] as const;
+export type Accent = (typeof ACCENTS)[number];
 
 interface ThemeContextType {
   theme: Theme;
   isDark: boolean;
   toggleTheme: () => void;
   setTheme: (theme: Theme) => void;
+  accent: Accent;
+  setAccent: (accent: Accent) => void;
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [theme, setThemeState] = useState<Theme>("dark");
-  const [mounted, setMounted] = useState(false);
+  const [accent, setAccentState] = useState<Accent>("blue");
+
+  const setAccent = (next: Accent) => {
+    setAccentState(next);
+    document.documentElement.dataset.accent = next;
+    try {
+      localStorage.setItem("verichain_accent", next);
+    } catch (e) {}
+  };
 
   useEffect(() => {
+    try {
+      const saved = localStorage.getItem("verichain_accent") as Accent | null;
+      if (saved && ACCENTS.includes(saved)) setAccent(saved);
+    } catch (e) {}
+
     // Check saved preference or default to dark
     try {
       const savedTheme = localStorage.getItem("verichain_theme") as Theme | null;
@@ -31,8 +48,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     } catch (e) {
       applyTheme("dark");
-    } finally {
-      setMounted(true);
     }
   }, []);
 
@@ -69,6 +84,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         isDark: theme === "dark",
         toggleTheme,
         setTheme,
+        accent,
+        setAccent,
       }}
     >
       {children}

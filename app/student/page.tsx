@@ -405,7 +405,7 @@ export default function StudentPage() {
       allowedRoles={["student", "admin", "university", "company"]}
       portalName="Student Digital Credential Locker"
     >
-      <div className="max-w-6xl mx-auto space-y-8 rounded-3xl p-2 sm:p-4 bg-gradient-to-b from-indigo-950/20 via-slate-950/60 to-slate-950">
+      <div className="max-w-6xl mx-auto space-y-8 rounded-xl">
         {/* Workflow Process Stepper */}
         <ProcessStepper
           state={stepperState}
@@ -418,7 +418,7 @@ export default function StudentPage() {
             <Sparkles className="w-3.5 h-3.5" />
             Candidate Cryptographic Locker & Portfolios
           </div>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white">
+          <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-50">
             Decentralized Academic Locker & Skill Vault
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 max-w-2xl mx-auto">
@@ -427,7 +427,7 @@ export default function StudentPage() {
         </div>
 
         {/* USN Search Form */}
-        <div className="glass-panel rounded-3xl p-6 shadow-xl border border-indigo-500/20 bg-slate-900/60">
+        <div className="glass-panel rounded-xl p-6 border border-indigo-500/20 bg-slate-900/60">
           <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3">
             <div className="relative flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -437,13 +437,13 @@ export default function StudentPage() {
                 placeholder="Enter Student USN / Roll Number"
                 value={usnInput}
                 onChange={(e) => setUsnInput(e.target.value)}
-                className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-indigo-500 uppercase font-mono"
+                className="w-full bg-slate-950 border border-slate-700 rounded-xl pl-10 pr-4 py-2.5 text-xs sm:text-sm text-slate-50 focus:outline-none focus:border-indigo-500 uppercase font-mono"
               />
             </div>
             <button
               type="submit"
               disabled={isLoading}
-              className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2 shrink-0"
+              className="bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold px-6 py-2.5 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2 shrink-0"
             >
               {isLoading ? "Querying Ledger..." : "Search Digital Locker"}
             </button>
@@ -459,14 +459,14 @@ export default function StudentPage() {
         {/* Student Profile Card with University Verified Status */}
         {studentData && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 glass-panel rounded-3xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60 shadow-xl">
+            <div className="md:col-span-2 glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60">
               <div className="flex items-center justify-between border-b border-indigo-900/30 pb-3">
                 <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm">
                   <GraduationCap className="w-4 h-4" />
                   <span>Verified Candidate Ledger Record</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 font-bold">
                     ✓ Verified by University
                   </span>
                   <span className="text-xs font-mono text-slate-400">ID #{studentData.id}</span>
@@ -476,7 +476,7 @@ export default function StudentPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <span className="text-[10px] uppercase font-semibold text-slate-400 block">Candidate Name</span>
-                  <span className="text-base font-bold text-white">{studentData.name}</span>
+                  <span className="text-base font-bold text-slate-50">{studentData.name}</span>
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-semibold text-slate-400 block">Seat Number (USN)</span>
@@ -497,7 +497,7 @@ export default function StudentPage() {
                   <div className="flex items-center gap-2">
                     <Building2 className="w-4 h-4 text-sky-400" />
                     <div>
-                      <span className="text-xs font-semibold text-white block">{universityData.name}</span>
+                      <span className="text-xs font-semibold text-slate-50 block">{universityData.name}</span>
                       <span className="text-[10px] font-mono text-slate-400">Code: {universityData.code}</span>
                     </div>
                   </div>
@@ -509,16 +509,16 @@ export default function StudentPage() {
             </div>
 
             {/* Aggregate Score Card */}
-            <div className="glass-panel rounded-3xl p-6 flex flex-col items-center justify-center text-center space-y-2 border border-indigo-500/20 bg-slate-900/60 shadow-xl">
+            <div className="glass-panel rounded-xl p-6 flex flex-col items-center justify-center text-center space-y-2 border border-indigo-500/20 bg-slate-900/60">
               <Award className="w-9 h-9 text-amber-400" />
               <span className="text-xs uppercase font-bold text-slate-400">Cumulative Grade</span>
-              <span className="text-4xl font-extrabold text-emerald-400">{studentData.percentage}%</span>
+              <span className="text-4xl font-extrabold text-indigo-400">{studentData.percentage}%</span>
               <span className="text-[11px] text-slate-400">Non-Deletable Ledger Record</span>
               <a
                 href="/api/reports/download"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md shadow-indigo-600/25 transition-colors"
+                className="mt-3 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-md transition-colors"
               >
                 <Download className="w-4 h-4" />
                 <span>Download Official Report (PDF)</span>
@@ -543,7 +543,7 @@ export default function StudentPage() {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 border-b border-indigo-900/30 pb-3">
               <div>
-                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <FileCheck className="w-5 h-5 text-indigo-400" />
                   <span>University Uploaded Official Documents ({credentials.length})</span>
                 </h2>
@@ -571,14 +571,14 @@ export default function StudentPage() {
                       onClick={() => setSelectedCredForQR(cred.credentialId)}
                       className={`glass-panel rounded-2xl p-5 cursor-pointer transition-all border ${
                         selectedCredForQR === cred.credentialId
-                          ? "border-cyan-500 bg-cyan-950/20 shadow-lg shadow-cyan-500/10"
+                          ? "border-cyan-500 bg-cyan-950/20"
                           : "border-slate-800 hover:border-slate-700 bg-slate-900/60"
                       }`}
                     >
                       <div className="flex items-center justify-between mb-2">
                         <div className="flex items-center gap-2">
                           <FileText className="w-4 h-4 text-cyan-400" />
-                          <span className="text-sm font-bold text-white">{cred.documentType}</span>
+                          <span className="text-sm font-bold text-slate-50">{cred.documentType}</span>
                           <StatusBadge status={cred.status} size="sm" />
                         </div>
                         <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-800 text-slate-300">
@@ -627,7 +627,7 @@ export default function StudentPage() {
               </div>
 
               {/* Recruiter QR Code Generator */}
-              <div className="glass-panel rounded-3xl p-6 text-center space-y-4 border border-indigo-500/20 bg-slate-900/60 shadow-xl">
+              <div className="glass-panel rounded-xl p-6 text-center space-y-4 border border-indigo-500/20 bg-slate-900/60">
                 <div className="flex items-center justify-center gap-1.5 text-xs font-bold text-indigo-400">
                   <QrIcon className="w-4 h-4" />
                   <span>Instant Recruiter QR Verification</span>
@@ -635,7 +635,7 @@ export default function StudentPage() {
 
                 {selectedCredForQR ? (
                   <div className="space-y-4">
-                    <div className="bg-white p-4 rounded-2xl inline-block shadow-2xl">
+                    <div className="bg-white p-4 rounded-2xl inline-block">
                       <QRCodeSVG
                         value={getVerificationUrl(selectedCredForQR)}
                         size={170}
@@ -670,10 +670,10 @@ export default function StudentPage() {
 
         {/* SECTION 2: Student Self-Uploaded Achievements & Certifications (University Legal Review) */}
         {studentData && (
-          <div className="glass-panel rounded-3xl p-6 space-y-6 border border-purple-500/20 bg-slate-900/60 shadow-xl">
+          <div className="glass-panel rounded-xl p-6 space-y-6 border border-purple-500/20 bg-slate-900/60">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-purple-900/30 pb-4">
               <div>
-                <h2 className="text-base font-bold text-white flex items-center gap-2">
+                <h2 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <Award className="w-5 h-5 text-purple-400" />
                   <span>My Extra-Curricular Achievements & Industry Certifications ({achievements.length})</span>
                 </h2>
@@ -688,7 +688,7 @@ export default function StudentPage() {
                   setShowAchModal(true);
                   setAchSuccessMsg("");
                 }}
-                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md shadow-purple-600/25 transition-colors shrink-0"
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold flex items-center gap-1.5 shadow-md transition-colors shrink-0"
               >
                 <PlusCircle className="w-4 h-4" />
                 <span>Upload New Achievement</span>
@@ -708,7 +708,7 @@ export default function StudentPage() {
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <span className="text-sm font-bold text-white block">{ach.title}</span>
+                        <span className="text-sm font-bold text-slate-50 block">{ach.title}</span>
                         <span className="text-xs text-slate-400 font-sans block">{ach.issuerOrg}</span>
                       </div>
                       <span
@@ -761,12 +761,12 @@ export default function StudentPage() {
 
         {/* SECTION 3: National DigiLocker / NAD Verified Gateway */}
         {studentData && (
-          <div className="glass-panel rounded-3xl p-6 space-y-4 border border-emerald-500/20 bg-slate-900/60 shadow-xl">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-emerald-900/30 pb-3">
+          <div className="glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/20 bg-slate-900/60">
+            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-indigo-900/30 pb-3">
               <div className="space-y-0.5">
                 <div className="flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-emerald-400" />
-                  <h3 className="text-base font-bold text-white">
+                  <Shield className="w-5 h-5 text-indigo-400" />
+                  <h3 className="text-base font-bold text-slate-50">
                     National Academic Depository & DigiLocker Gateway
                   </h3>
                 </div>
@@ -775,13 +775,13 @@ export default function StudentPage() {
                 </p>
               </div>
 
-              <span className="text-[10px] font-mono px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-bold">
+              <span className="text-[10px] font-mono px-3 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/30 font-bold">
                 ✓ DigiLocker API Connected
               </span>
             </div>
 
             {bridgedDocMsg && (
-              <div className="p-3 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <span>{bridgedDocMsg}</span>
               </div>
@@ -795,12 +795,12 @@ export default function StudentPage() {
                 >
                   <div className="space-y-1">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-mono text-emerald-400 uppercase font-bold">
+                      <span className="text-[10px] font-mono text-indigo-400 uppercase font-bold">
                         DigiLocker Verified
                       </span>
                       <span className="text-[10px] text-slate-500">{doc.date}</span>
                     </div>
-                    <h4 className="text-xs font-bold text-white leading-snug">{doc.name}</h4>
+                    <h4 className="text-xs font-bold text-slate-50 leading-snug">{doc.name}</h4>
                     <p className="text-[11px] text-slate-400">{doc.issuer}</p>
                   </div>
 
@@ -820,7 +820,7 @@ export default function StudentPage() {
                       <button
                         type="button"
                         onClick={() => handleBridgeDigiLockerDoc(doc)}
-                        className="py-1.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors"
+                        className="py-1.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition-colors"
                       >
                         Bridge
                       </button>
@@ -834,17 +834,17 @@ export default function StudentPage() {
 
         {/* Modal: Upload Achievement */}
         {showAchModal && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="max-w-md w-full glass-panel rounded-3xl p-6 space-y-4 border border-purple-500/40 bg-slate-950 shadow-2xl">
+          <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+            <div className="max-w-md w-full glass-panel rounded-xl p-6 space-y-4 border border-purple-500/40 bg-slate-950">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="flex items-center gap-2 text-white font-bold text-sm">
+                <div className="flex items-center gap-2 text-slate-50 font-bold text-sm">
                   <Award className="w-4 h-4 text-purple-400" />
                   <span>Upload Industry Certification / Skill</span>
                 </div>
                 <button
                   type="button"
                   onClick={() => setShowAchModal(false)}
-                  className="text-slate-400 hover:text-white text-xs"
+                  className="text-slate-400 hover:text-slate-50 text-xs"
                 >
                   ✕ Close
                 </button>
@@ -856,7 +856,7 @@ export default function StudentPage() {
                   <button
                     type="button"
                     onClick={() => setShowAchModal(false)}
-                    className="w-full py-2 bg-emerald-600 text-white rounded-xl font-semibold hover:bg-emerald-500"
+                    className="w-full py-2 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-500"
                   >
                     Done
                   </button>
@@ -873,7 +873,7 @@ export default function StudentPage() {
                       placeholder="Enter Certification / Award Title"
                       value={achTitle}
                       onChange={(e) => setAchTitle(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-purple-500"
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-purple-500"
                     />
                   </div>
 
@@ -887,7 +887,7 @@ export default function StudentPage() {
                       placeholder="Enter Issuing Organization or Platform"
                       value={achIssuer}
                       onChange={(e) => setAchIssuer(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-purple-500"
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-purple-500"
                     />
                   </div>
 
@@ -898,7 +898,7 @@ export default function StudentPage() {
                     <select
                       value={achCategory}
                       onChange={(e) => setAchCategory(e.target.value)}
-                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-purple-500"
+                      className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-purple-500"
                     >
                       <option value="Certification">Industry Certification</option>
                       <option value="Hackathon">Hackathon & Competition</option>
@@ -917,7 +917,7 @@ export default function StudentPage() {
                       accept="application/pdf,image/*"
                       required
                       onChange={handleAchFileChange}
-                      className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-white hover:file:bg-purple-500 cursor-pointer"
+                      className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-purple-600 file:text-slate-50 hover:file:bg-purple-500 cursor-pointer"
                     />
                   </div>
 
@@ -930,7 +930,7 @@ export default function StudentPage() {
                   <button
                     type="submit"
                     disabled={isSubmittingAchievement}
-                    className="w-full bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-purple-600/25 mt-2"
+                    className="w-full bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all mt-2"
                   >
                     {isSubmittingAchievement ? "Uploading to IPFS & Ledger..." : "Submit for University Legal Review"}
                   </button>
@@ -942,16 +942,16 @@ export default function StudentPage() {
 
         {/* In-Browser Decryption Modal */}
         {decryptModalCred && (
-          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="max-w-md w-full glass-panel rounded-3xl p-6 space-y-4 border border-indigo-500/40 bg-slate-950 shadow-2xl">
+          <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
+            <div className="max-w-md w-full glass-panel rounded-xl p-6 space-y-4 border border-indigo-500/40 bg-slate-950">
               <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                <div className="flex items-center gap-2 text-white font-bold text-sm">
+                <div className="flex items-center gap-2 text-slate-50 font-bold text-sm">
                   <Key className="w-4 h-4 text-indigo-400" />
                   <span>Decrypt Document #{decryptModalCred.credentialId}</span>
                 </div>
                 <button
                   onClick={() => setDecryptModalCred(null)}
-                  className="text-slate-400 hover:text-white text-xs"
+                  className="text-slate-400 hover:text-slate-50 text-xs"
                 >
                   ✕ Close
                 </button>
@@ -968,7 +968,7 @@ export default function StudentPage() {
                     placeholder="Enter key:iv string"
                     value={decryptionKeyInput}
                     onChange={(e) => setDecryptionKeyInput(e.target.value)}
-                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white font-mono focus:border-indigo-500"
+                    className="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 font-mono focus:border-indigo-500"
                   />
                 </div>
 
@@ -981,7 +981,7 @@ export default function StudentPage() {
                 <button
                   type="submit"
                   disabled={isDecrypting}
-                  className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2"
+                  className="w-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-2"
                 >
                   <Unlock className="w-3.5 h-3.5" />
                   <span>{isDecrypting ? "Decrypting..." : "Decrypt Document"}</span>
@@ -989,7 +989,7 @@ export default function StudentPage() {
               </form>
 
               {decryptedFileUrl && (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs space-y-2">
+                <div className="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-300 text-xs space-y-2">
                   <div className="font-bold flex items-center gap-1.5">
                     <Check className="w-4 h-4 text-emerald-400" />
                     Decrypted Successfully!
@@ -998,7 +998,7 @@ export default function StudentPage() {
                     href={decryptedFileUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-semibold hover:bg-emerald-500 transition-colors"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-500 transition-colors"
                   >
                     <Download className="w-3.5 h-3.5" />
                     Download / Open Decrypted Document
