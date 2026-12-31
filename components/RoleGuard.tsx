@@ -34,9 +34,7 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
   if (!isAuthorized) {
     return (
       <div className="max-w-lg mx-auto py-12 px-4">
-        <div className="glass-panel rounded-3xl p-8 border border-rose-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden">
-          {/* Glowing background halo */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 bg-rose-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="glass-panel rounded-xl p-8 border border-rose-500/30 text-center space-y-6 relative overflow-hidden">
 
           <div className="w-16 h-16 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto">
             <Lock className="w-8 h-8" />
@@ -47,7 +45,7 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
               <ShieldAlert className="w-3.5 h-3.5" />
               Restricted Access Block
             </div>
-            <h2 className="text-2xl font-bold text-white">
+            <h2 className="text-2xl font-bold text-slate-50">
               {portalName} Authentication Required
             </h2>
             <p className="text-xs sm:text-sm text-slate-400 max-w-sm mx-auto">
@@ -66,7 +64,7 @@ export const RoleGuard: React.FC<RoleGuardProps> = ({
           <div className="pt-2">
             <Link
               href={isAdminPortal ? "/admin-login" : "/login"}
-              className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-indigo-600/25 flex items-center justify-center gap-2"
+              className="w-full bg-indigo-600 hover:bg-indigo-500 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
             >
               <span>{isAdminPortal ? "Go to Admin Gateway" : "Go to Portal Sign In"}</span>
               <ArrowRight className="w-4 h-4" />

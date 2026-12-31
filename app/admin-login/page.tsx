@@ -70,27 +70,26 @@ export default function AdminLoginPage() {
     <div className="max-w-md mx-auto py-16 px-4 space-y-6">
       <Link
         href="/"
-        className="inline-flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors"
+        className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-50 transition-colors"
       >
         <ArrowLeft className="w-3.5 h-3.5" />
         Return to Home
       </Link>
 
-      <div className="rounded-3xl p-8 border border-slate-200/90 dark:border-purple-500/30 text-center space-y-6 shadow-2xl relative overflow-hidden bg-white/95 dark:bg-slate-950/80 backdrop-blur-xl">
+      <div className="rounded-xl p-8 border border-purple-500/30 text-center space-y-6 relative overflow-hidden bg-slate-950/80">
         {/* Glow halo */}
-        <div className="absolute -top-24 -right-24 w-48 h-48 bg-purple-500/15 rounded-full blur-3xl pointer-events-none" />
 
-        <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center mx-auto">
+        <div className="w-16 h-16 rounded-2xl bg-purple-500/10 border border-purple-500/30 text-purple-400 flex items-center justify-center mx-auto">
           <Shield className="w-8 h-8" />
         </div>
 
         <div className="space-y-1.5">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-700 dark:text-purple-400 text-[11px] font-semibold uppercase">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-400 text-[11px] font-semibold uppercase">
             <Lock className="w-3 h-3" />
             Restricted Access
           </div>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">System Admin Gateway</h1>
-          <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+          <h1 className="text-2xl font-bold text-slate-50">System Admin Gateway</h1>
+          <p className="text-xs text-slate-400 leading-relaxed">
             This gateway is restricted to the platform administrators. Connect your authorized administrator MetaMask wallet to proceed to root administration.
           </p>
         </div>
@@ -107,7 +106,7 @@ export default function AdminLoginPage() {
                 type="button"
                 onClick={handleSwitchNetwork}
                 disabled={isSwitchingNet}
-                className="w-full mt-2 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md shadow-purple-600/20"
+                className="w-full mt-2 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs flex items-center justify-center gap-1.5 transition-colors shadow-md"
               >
                 <Radio className="w-3.5 h-3.5" />
                 <span>
@@ -122,12 +121,12 @@ export default function AdminLoginPage() {
 
         {isAuthenticated && role === "admin" ? (
           <div className="space-y-3">
-            <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs font-semibold">
+            <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-300 text-xs font-semibold">
               Authenticated as Root Administrator
             </div>
             <Link
               href="/admin"
-              className="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2"
+              className="w-full bg-purple-600 hover:bg-purple-500 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
             >
               <span>Proceed to Admin Console</span>
               <ArrowRight className="w-4 h-4" />
@@ -138,7 +137,7 @@ export default function AdminLoginPage() {
             <button
               onClick={handleAdminConnect}
               disabled={isConnecting}
-              className="w-full bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2"
+              className="w-full bg-purple-600 hover:bg-purple-500 disabled:opacity-50 text-white font-semibold py-3 px-4 rounded-xl text-xs sm:text-sm transition-all flex items-center justify-center gap-2"
             >
               <Wallet className="w-4 h-4" />
               <span>{isConnecting ? "Verifying Administrator Signature..." : "Connect Admin Wallet"}</span>

@@ -147,7 +147,7 @@ export default function DynamicVerifyPage() {
     return (
       <div className="max-w-3xl mx-auto py-16 text-center space-y-4">
         <RefreshCw className="w-10 h-10 text-indigo-500 animate-spin mx-auto" />
-        <h2 className="text-xl font-bold text-white">Querying Ethereum Ledger...</h2>
+        <h2 className="text-xl font-bold text-slate-50">Querying Ethereum Ledger...</h2>
         <p className="text-xs text-slate-400">
           Verifying cryptographic hash and smart contract state for Credential #{credentialId}
         </p>
@@ -162,13 +162,13 @@ export default function DynamicVerifyPage() {
           <XCircle className="w-8 h-8" />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-white mb-2">Verification Error</h2>
+          <h2 className="text-2xl font-bold text-slate-50 mb-2">Verification Error</h2>
           <p className="text-sm text-slate-400">{error || "Record could not be retrieved."}</p>
         </div>
         <div className="flex justify-center gap-3">
           <Link
             href="/verify"
-            className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold flex items-center gap-2"
+            className="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-50 text-xs font-semibold flex items-center gap-2"
           >
             <ArrowLeft className="w-4 h-4" />
             Back to Verification Portal
@@ -200,7 +200,7 @@ export default function DynamicVerifyPage() {
       <div className="flex items-center justify-between">
         <Link
           href="/verify"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-white transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-slate-400 hover:text-slate-50 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Search
         </Link>
@@ -224,10 +224,10 @@ export default function DynamicVerifyPage() {
 
       {/* Primary Verification Result Banner */}
       <div
-        className={`p-6 sm:p-8 rounded-3xl border shadow-2xl relative overflow-hidden ${
+        className={`p-6 sm:p-8 rounded-xl border relative overflow-hidden ${
           isAuthentic
-            ? "bg-gradient-to-br from-emerald-950/40 via-slate-900 to-slate-950 border-emerald-500/40 shadow-emerald-950/40"
-            : "bg-gradient-to-br from-rose-950/40 via-slate-900 to-slate-950 border-rose-500/40 shadow-rose-950/40"
+            ? "border-emerald-500/40 bg-slate-900"
+            : "border-rose-500/40 bg-slate-900"
         }`}
       >
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
@@ -235,7 +235,7 @@ export default function DynamicVerifyPage() {
             <div
               className={`w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 border ${
                 isAuthentic
-                  ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
+                  ? "bg-indigo-500/10 border-indigo-500/30 text-indigo-400"
                   : "bg-rose-500/10 border-rose-500/30 text-rose-400"
               }`}
             >
@@ -243,7 +243,7 @@ export default function DynamicVerifyPage() {
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <h1 className="text-xl sm:text-2xl font-black text-white">
+                <h1 className="text-xl sm:text-2xl font-semibold text-slate-50">
                   {isAuthentic ? "Authentic Academic Credential" : "Credential Verification Failed"}
                 </h1>
                 <StatusBadge status={credential.status} />
@@ -267,9 +267,9 @@ export default function DynamicVerifyPage() {
       </div>
 
       {/* OFFICIAL ASCII / BORDER VERIFICATION CERTIFICATE RECEIPT */}
-      <div className="p-6 rounded-3xl bg-black/90 border border-slate-800 text-xs font-mono space-y-4 shadow-2xl">
+      <div className="p-6 rounded-xl bg-black/90 border border-slate-800 text-xs font-mono space-y-4">
         <div className="flex items-center justify-between border-b border-slate-800 pb-3 font-sans">
-          <div className="flex items-center gap-2 text-emerald-400 font-bold text-xs uppercase">
+          <div className="flex items-center gap-2 text-indigo-400 font-bold text-xs uppercase">
             <Terminal className="w-4 h-4" />
             <span>Official Recruiter Cryptographic Verification Certificate</span>
           </div>
@@ -312,7 +312,7 @@ export default function DynamicVerifyPage() {
           <div className="space-y-3">
             <div>
               <span className="text-[10px] uppercase font-semibold text-slate-400 block">Full Name</span>
-              <span className="text-base font-bold text-white">{student.name}</span>
+              <span className="text-base font-bold text-slate-50">{student.name}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -322,7 +322,7 @@ export default function DynamicVerifyPage() {
               </div>
               <div>
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block">Graduation Year</span>
-                <span className="text-sm font-semibold text-white">{student.graduationYear}</span>
+                <span className="text-sm font-semibold text-slate-50">{student.graduationYear}</span>
               </div>
             </div>
 
@@ -333,7 +333,7 @@ export default function DynamicVerifyPage() {
               </div>
               <div>
                 <span className="text-[10px] uppercase font-semibold text-slate-400 block">Aggregate Marks</span>
-                <span className="text-base font-extrabold text-emerald-400">{student.percentage}%</span>
+                <span className="text-base font-extrabold text-indigo-400">{student.percentage}%</span>
               </div>
             </div>
           </div>
@@ -360,7 +360,7 @@ export default function DynamicVerifyPage() {
           <div className="space-y-3">
             <div>
               <span className="text-[10px] uppercase font-semibold text-slate-400 block">Institution Name</span>
-              <span className="text-base font-bold text-white">{university.name}</span>
+              <span className="text-base font-bold text-slate-50">{university.name}</span>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
@@ -434,7 +434,7 @@ export default function DynamicVerifyPage() {
 
       {/* Recruiter Document Tamper Verifier (Mode 2) */}
       <div className="glass-panel rounded-2xl p-6 space-y-4">
-        <div className="flex items-center gap-2 text-emerald-400 font-bold text-sm border-b border-slate-800 pb-3">
+        <div className="flex items-center gap-2 text-indigo-400 font-bold text-sm border-b border-slate-800 pb-3">
           <FileCheck className="w-4 h-4" />
           Candidate Document Cryptographic Tamper Test (Mode 2)
         </div>
@@ -443,7 +443,7 @@ export default function DynamicVerifyPage() {
         </p>
 
         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4">
-          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-white cursor-pointer transition-colors shrink-0">
+          <label className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-50 cursor-pointer transition-colors shrink-0">
             <Upload className="w-4 h-4 text-slate-400" />
             <span>{uploadedFile ? "Change File" : "Select Candidate PDF / Image"}</span>
             <input
@@ -455,7 +455,7 @@ export default function DynamicVerifyPage() {
           </label>
           <div className="text-xs text-slate-400 truncate">
             {uploadedFile ? (
-              <span className="text-emerald-400 font-semibold">{uploadedFile.name}</span>
+              <span className="text-indigo-400 font-semibold">{uploadedFile.name}</span>
             ) : (
               "No local document selected yet"
             )}
@@ -470,11 +470,11 @@ export default function DynamicVerifyPage() {
             </div>
 
             {isHashMatched ? (
-              <div className="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-3">
+              <div className="p-4 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs flex items-center gap-3">
                 <CheckCircle2 className="w-5 h-5 shrink-0" />
                 <div>
                   <p className="font-bold">Cryptographic Integrity Confirmed (0% Tampering)</p>
-                  <p className="text-[11px] text-emerald-300">
+                  <p className="text-[11px] text-indigo-300">
                     The uploaded document bitstream matches the exact SHA-256 hash registered by {university.name}.
                   </p>
                 </div>

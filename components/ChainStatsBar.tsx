@@ -94,17 +94,17 @@ export function ChainStatsBar() {
       color: "text-sky-400",
       bg: "bg-sky-500/10",
       border: "border-sky-500/20",
-      glow: "shadow-sky-500/10",
+      glow: "",
       subtext: "Accredited Institutions",
     },
     {
       label: "Companies Registered",
       value: stats.companies,
       icon: Briefcase,
-      color: "text-emerald-400",
-      bg: "bg-emerald-500/10",
-      border: "border-emerald-500/20",
-      glow: "shadow-emerald-500/10",
+      color: "text-indigo-400",
+      bg: "bg-indigo-500/10",
+      border: "border-indigo-500/20",
+      glow: "",
       subtext: "Hiring Partners",
     },
     {
@@ -114,7 +114,7 @@ export function ChainStatsBar() {
       color: "text-indigo-400",
       bg: "bg-indigo-500/10",
       border: "border-indigo-500/20",
-      glow: "shadow-indigo-500/10",
+      glow: "",
       subtext: "Verified Candidates",
     },
     {
@@ -124,7 +124,7 @@ export function ChainStatsBar() {
       color: "text-amber-400",
       bg: "bg-amber-500/10",
       border: "border-amber-500/20",
-      glow: "shadow-amber-500/10",
+      glow: "",
       subtext: "Immutable Proofs",
     },
   ];
@@ -135,8 +135,8 @@ export function ChainStatsBar() {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <span className="relative flex h-2.5 w-2.5">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500" />
+            <span className="absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75" />
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-indigo-500" />
           </span>
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
             Live On-Chain Registry · Ethereum Sepolia
@@ -156,7 +156,7 @@ export function ChainStatsBar() {
         {statItems.map((item) => (
           <div
             key={item.label}
-            className={`rounded-2xl border ${item.border} ${item.bg} shadow-lg ${item.glow} p-4 flex flex-col items-center text-center gap-1.5 transition-all hover:scale-[1.02]`}
+            className={`rounded-2xl border ${item.border} ${item.bg}${item.glow} p-4 flex flex-col items-center text-center gap-1.5 transition-all`}
           >
             <item.icon className={`w-5 h-5 ${item.color}`} />
             <span

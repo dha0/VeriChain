@@ -6,10 +6,9 @@ import React from "react";
  */
 export const UniversityBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) => {
   return (
-    <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gradient-to-b from-blue-950 via-slate-900 to-slate-950 border border-blue-500/20 shadow-inner group">
+    <div className="relative w-full h-36 rounded-2xl overflow-hidden border border-blue-500/20 group bg-slate-800">
       {/* Sky Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(59,130,246,0.35),transparent_70%)]" />
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-16 bg-cyan-400/20 rounded-full blur-xl pointer-events-none" />
 
       {/* Floating Graduation Cap */}
       <div
@@ -17,12 +16,12 @@ export const UniversityBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered 
           isHovered ? "scale-110 -translate-y-1 rotate-3" : "scale-100 rotate-[-6deg]"
         }`}
       >
-        <svg viewBox="0 0 64 48" fill="none" className="w-full h-full drop-shadow-[0_2px_8px_rgba(6,182,212,0.6)]">
-          <polygon points="32,4 60,18 32,32 4,18" fill="#0284c7" stroke="#38bdf8" strokeWidth="2" />
-          <polygon points="32,8 52,18 32,28 12,18" fill="#38bdf8" opacity="0.4" />
-          <path d="M16 24 V34 C16 38 48 38 48 34 V24" fill="#0369a1" stroke="#38bdf8" strokeWidth="2" />
-          <line x1="56" y1="19" x2="56" y2="34" stroke="#e0f2fe" strokeWidth="2" />
-          <circle cx="56" cy="35" r="2.5" fill="#fde047" />
+        <svg viewBox="0 0 64 48" fill="none" className="w-full h-full">
+          <polygon points="32,4 60,18 32,32 4,18" fill="rgb(var(--a-700))" stroke="rgb(var(--a-500))" strokeWidth="2" />
+          <polygon points="32,8 52,18 32,28 12,18" fill="rgb(var(--a-500))" opacity="0.4" />
+          <path d="M16 24 V34 C16 38 48 38 48 34 V24" fill="rgb(var(--a-800))" stroke="rgb(var(--a-500))" strokeWidth="2" />
+          <line x1="56" y1="19" x2="56" y2="34" stroke="rgb(var(--a-100))" strokeWidth="2" />
+          <circle cx="56" cy="35" r="2.5" fill="rgb(var(--a-400))" />
         </svg>
       </div>
 
@@ -34,44 +33,44 @@ export const UniversityBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered 
         className="absolute bottom-0 inset-x-0 w-full h-full"
       >
         {/* Dome */}
-        <circle cx="160" cy="56" r="14" fill="#1e3a8a" stroke="#3b82f6" strokeWidth="1.5" />
-        <circle cx="160" cy="56" r="4" fill="#fde047" className="animate-pulse" />
-        <rect x="156" y="66" width="8" height="6" fill="#1e293b" />
+        <circle cx="160" cy="56" r="14" fill="rgb(var(--a-800))" stroke="rgb(var(--a-500))" strokeWidth="1.5" />
+        <circle cx="160" cy="56" r="4" fill="rgb(var(--a-400))" className="animate-pulse" />
+        <rect x="156" y="66" width="8" height="6" fill="rgb(var(--a-900))" />
 
         {/* Roof Pediment / Triangle */}
-        <polygon points="90,72 230,72 160,42" fill="#0f172a" stroke="#3b82f6" strokeWidth="2" />
-        <polygon points="106,70 214,70 160,48" fill="#1e293b" opacity="0.7" />
+        <polygon points="90,72 230,72 160,42" fill="rgb(var(--a-950))" stroke="rgb(var(--a-500))" strokeWidth="2" />
+        <polygon points="106,70 214,70 160,48" fill="rgb(var(--a-900))" opacity="0.7" />
 
         {/* Architrave */}
-        <rect x="96" y="72" width="128" height="6" fill="#1e293b" stroke="#3b82f6" strokeWidth="1" />
+        <rect x="96" y="72" width="128" height="6" fill="rgb(var(--a-900))" stroke="rgb(var(--a-500))" strokeWidth="1" />
 
         {/* 4 Pillars */}
-        <rect x="110" y="78" width="12" height="42" fill="#0f172a" stroke="#60a5fa" strokeWidth="1.2" />
-        <rect x="142" y="78" width="12" height="42" fill="#0f172a" stroke="#60a5fa" strokeWidth="1.2" />
-        <rect x="166" y="78" width="12" height="42" fill="#0f172a" stroke="#60a5fa" strokeWidth="1.2" />
-        <rect x="198" y="78" width="12" height="42" fill="#0f172a" stroke="#60a5fa" strokeWidth="1.2" />
+        <rect x="110" y="78" width="12" height="42" fill="rgb(var(--a-950))" stroke="rgb(var(--a-400))" strokeWidth="1.2" />
+        <rect x="142" y="78" width="12" height="42" fill="rgb(var(--a-950))" stroke="rgb(var(--a-400))" strokeWidth="1.2" />
+        <rect x="166" y="78" width="12" height="42" fill="rgb(var(--a-950))" stroke="rgb(var(--a-400))" strokeWidth="1.2" />
+        <rect x="198" y="78" width="12" height="42" fill="rgb(var(--a-950))" stroke="rgb(var(--a-400))" strokeWidth="1.2" />
 
         {/* Glowing Windows between pillars */}
-        <rect x="126" y="86" width="12" height="14" rx="2" fill="#fde047" className="drop-shadow-[0_0_6px_rgba(253,224,71,0.7)]" />
-        <rect x="182" y="86" width="12" height="14" rx="2" fill="#fde047" className="drop-shadow-[0_0_6px_rgba(253,224,71,0.7)]" />
+        <rect x="126" y="86" width="12" height="14" rx="2" fill="rgb(var(--a-400))" className="drop-shadow-[0_0_6px_rgba(253,224,71,0.7)]" />
+        <rect x="182" y="86" width="12" height="14" rx="2" fill="rgb(var(--a-400))" className="drop-shadow-[0_0_6px_rgba(253,224,71,0.7)]" />
 
         {/* Central Arched Doorway */}
-        <path d="M152 120 V98 A8 8 0 0 1 168 98 V120 Z" fill="#0284c7" stroke="#38bdf8" strokeWidth="1.2" />
-        <circle cx="160" cy="106" r="2.5" fill="#fde047" />
+        <path d="M152 120 V98 A8 8 0 0 1 168 98 V120 Z" fill="rgb(var(--a-700))" stroke="rgb(var(--a-500))" strokeWidth="1.2" />
+        <circle cx="160" cy="106" r="2.5" fill="rgb(var(--a-400))" />
 
         {/* Steps Base */}
-        <rect x="76" y="120" width="168" height="6" fill="#1e293b" stroke="#3b82f6" strokeWidth="1" />
-        <rect x="64" y="126" width="192" height="6" fill="#0f172a" stroke="#1d4ed8" strokeWidth="1" />
-        <rect x="52" y="132" width="216" height="8" fill="#090d16" />
+        <rect x="76" y="120" width="168" height="6" fill="rgb(var(--a-900))" stroke="rgb(var(--a-500))" strokeWidth="1" />
+        <rect x="64" y="126" width="192" height="6" fill="rgb(var(--a-950))" stroke="rgb(var(--a-600))" strokeWidth="1" />
+        <rect x="52" y="132" width="216" height="8" fill="rgb(var(--a-950))" />
 
         {/* Outer Wings */}
-        <rect x="56" y="88" width="40" height="32" fill="#0b1329" stroke="#1e3a8a" strokeWidth="1" />
-        <rect x="64" y="96" width="8" height="10" rx="1" fill="#fde047" opacity="0.8" />
-        <rect x="80" y="96" width="8" height="10" rx="1" fill="#fde047" opacity="0.8" />
+        <rect x="56" y="88" width="40" height="32" fill="rgb(var(--a-950))" stroke="rgb(var(--a-800))" strokeWidth="1" />
+        <rect x="64" y="96" width="8" height="10" rx="1" fill="rgb(var(--a-400))" opacity="0.8" />
+        <rect x="80" y="96" width="8" height="10" rx="1" fill="rgb(var(--a-400))" opacity="0.8" />
 
-        <rect x="224" y="88" width="40" height="32" fill="#0b1329" stroke="#1e3a8a" strokeWidth="1" />
-        <rect x="232" y="96" width="8" height="10" rx="1" fill="#fde047" opacity="0.8" />
-        <rect x="248" y="96" width="8" height="10" rx="1" fill="#fde047" opacity="0.8" />
+        <rect x="224" y="88" width="40" height="32" fill="rgb(var(--a-950))" stroke="rgb(var(--a-800))" strokeWidth="1" />
+        <rect x="232" y="96" width="8" height="10" rx="1" fill="rgb(var(--a-400))" opacity="0.8" />
+        <rect x="248" y="96" width="8" height="10" rx="1" fill="rgb(var(--a-400))" opacity="0.8" />
       </svg>
     </div>
   );
@@ -83,20 +82,19 @@ export const UniversityBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered 
  */
 export const CompanyBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) => {
   return (
-    <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gradient-to-b from-emerald-950 via-slate-900 to-slate-950 border border-emerald-500/20 shadow-inner group">
+    <div className="relative w-full h-36 rounded-2xl overflow-hidden border border-indigo-500/20 group bg-slate-800">
       {/* Sky Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(16,185,129,0.35),transparent_70%)]" />
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-16 bg-emerald-400/20 rounded-full blur-xl pointer-events-none" />
 
       {/* Floating Briefcase Icon */}
       <div
-        className={`absolute top-4 left-6 w-8 h-8 text-emerald-400 transition-transform duration-500 ${
+        className={`absolute top-4 left-6 w-8 h-8 text-indigo-400 transition-transform duration-500 ${
           isHovered ? "scale-110 -translate-y-1" : "scale-100"
         }`}
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full drop-shadow-[0_2px_8px_rgba(16,185,129,0.7)]">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" fill="#064e3b" stroke="#34d399" />
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="#34d399" />
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="w-full h-full">
+          <rect x="2" y="7" width="20" height="14" rx="2" ry="2" fill="rgb(var(--a-900))" stroke="rgb(var(--a-600))" />
+          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" stroke="rgb(var(--a-600))" />
         </svg>
       </div>
 
@@ -108,45 +106,45 @@ export const CompanyBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) 
         className="absolute bottom-0 inset-x-0 w-full h-full"
       >
         {/* Background Building Silhouette */}
-        <rect x="40" y="55" width="45" height="89" fill="#022c22" opacity="0.6" />
-        <rect x="235" y="45" width="45" height="99" fill="#022c22" opacity="0.6" />
+        <rect x="40" y="55" width="45" height="89" fill="rgb(var(--a-950))" opacity="0.6" />
+        <rect x="235" y="45" width="45" height="99" fill="rgb(var(--a-950))" opacity="0.6" />
 
         {/* Tower 1 (Left-Mid) */}
-        <rect x="80" y="40" width="38" height="104" fill="#064e3b" stroke="#10b981" strokeWidth="1" />
+        <rect x="80" y="40" width="38" height="104" fill="rgb(var(--a-900))" stroke="rgb(var(--a-700))" strokeWidth="1" />
         {/* Grid Windows */}
         {[52, 68, 84, 100, 116].map((y, i) => (
           <g key={i}>
-            <rect x="88" y={y} width="7" height="7" rx="1" fill={i % 2 === 0 ? "#34d399" : "#6ee7b7"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
-            <rect x="102" y={y} width="7" height="7" rx="1" fill={i % 3 === 0 ? "#86efac" : "#059669"} />
+            <rect x="88" y={y} width="7" height="7" rx="1" fill={i % 2 === 0 ? "rgb(var(--a-600))" : "rgb(var(--a-400))"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
+            <rect x="102" y={y} width="7" height="7" rx="1" fill={i % 3 === 0 ? "rgb(var(--a-400))" : "rgb(var(--a-800))"} />
           </g>
         ))}
 
         {/* Tower 2 (Center Main Highrise) */}
-        <rect x="124" y="22" width="62" height="122" fill="#022c22" stroke="#34d399" strokeWidth="1.5" />
-        <polygon points="155,8 152,22 158,22" fill="#34d399" />
-        <line x1="155" y1="4" x2="155" y2="8" stroke="#fde047" strokeWidth="1.5" className="animate-pulse" />
+        <rect x="124" y="22" width="62" height="122" fill="rgb(var(--a-950))" stroke="rgb(var(--a-600))" strokeWidth="1.5" />
+        <polygon points="155,8 152,22 158,22" fill="rgb(var(--a-600))" />
+        <line x1="155" y1="4" x2="155" y2="8" stroke="rgb(var(--a-400))" strokeWidth="1.5" className="animate-pulse" />
 
         {/* Center Highrise Windows Matrix */}
         {[30, 44, 58, 72, 86, 100, 114].map((y, rowIdx) => (
           <g key={rowIdx}>
-            <rect x="132" y={y} width="6" height="6" rx="1" fill={rowIdx % 2 === 0 ? "#fef08a" : "#34d399"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.7)]" />
-            <rect x="144" y={y} width="6" height="6" rx="1" fill={rowIdx % 3 === 0 ? "#a7f3d0" : "#059669"} />
-            <rect x="156" y={y} width="6" height="6" rx="1" fill={rowIdx % 2 === 1 ? "#34d399" : "#fde047"} className="drop-shadow-[0_0_4px_rgba(253,224,71,0.8)]" />
-            <rect x="168" y={y} width="6" height="6" rx="1" fill={rowIdx % 4 === 0 ? "#fef08a" : "#10b981"} />
+            <rect x="132" y={y} width="6" height="6" rx="1" fill={rowIdx % 2 === 0 ? "rgb(var(--a-300))" : "rgb(var(--a-600))"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.7)]" />
+            <rect x="144" y={y} width="6" height="6" rx="1" fill={rowIdx % 3 === 0 ? "rgb(var(--a-300))" : "rgb(var(--a-800))"} />
+            <rect x="156" y={y} width="6" height="6" rx="1" fill={rowIdx % 2 === 1 ? "rgb(var(--a-600))" : "rgb(var(--a-400))"} className="drop-shadow-[0_0_4px_rgba(253,224,71,0.8)]" />
+            <rect x="168" y={y} width="6" height="6" rx="1" fill={rowIdx % 4 === 0 ? "rgb(var(--a-300))" : "rgb(var(--a-700))"} />
           </g>
         ))}
 
         {/* Tower 3 (Right-Mid) */}
-        <rect x="192" y="36" width="42" height="108" fill="#064e3b" stroke="#10b981" strokeWidth="1" />
+        <rect x="192" y="36" width="42" height="108" fill="rgb(var(--a-900))" stroke="rgb(var(--a-700))" strokeWidth="1" />
         {[48, 64, 80, 96, 112].map((y, i) => (
           <g key={i}>
-            <rect x="200" y={y} width="7" height="7" rx="1" fill={i % 2 === 1 ? "#34d399" : "#6ee7b7"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
-            <rect x="216" y={y} width="7" height="7" rx="1" fill={i % 3 === 1 ? "#fde047" : "#047857"} />
+            <rect x="200" y={y} width="7" height="7" rx="1" fill={i % 2 === 1 ? "rgb(var(--a-600))" : "rgb(var(--a-400))"} className="drop-shadow-[0_0_4px_rgba(52,211,153,0.8)]" />
+            <rect x="216" y={y} width="7" height="7" rx="1" fill={i % 3 === 1 ? "rgb(var(--a-400))" : "rgb(var(--a-900))"} />
           </g>
         ))}
 
         {/* Ground Base */}
-        <rect x="0" y="136" width="320" height="8" fill="#021a14" />
+        <rect x="0" y="136" width="320" height="8" fill="rgb(var(--a-950))" />
       </svg>
     </div>
   );
@@ -158,10 +156,9 @@ export const CompanyBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) 
  */
 export const StudentBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) => {
   return (
-    <div className="relative w-full h-36 rounded-2xl overflow-hidden bg-gradient-to-b from-purple-950 via-slate-900 to-slate-950 border border-purple-500/20 shadow-inner group">
+    <div className="relative w-full h-36 rounded-2xl overflow-hidden border border-purple-500/20 group bg-slate-800">
       {/* Sky Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(168,85,247,0.35),transparent_70%)]" />
-      <div className="absolute top-2 left-1/2 -translate-x-1/2 w-32 h-16 bg-purple-400/20 rounded-full blur-xl pointer-events-none" />
 
       {/* Graduation Cap (Left) */}
       <div
@@ -169,12 +166,12 @@ export const StudentBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) 
           isHovered ? "scale-110 -translate-y-1 rotate-2" : "scale-100 rotate-[-8deg]"
         }`}
       >
-        <svg viewBox="0 0 64 48" fill="none" className="w-full h-full drop-shadow-[0_4px_12px_rgba(147,51,234,0.6)]">
-          <polygon points="32,4 60,18 32,32 4,18" fill="#4338ca" stroke="#818cf8" strokeWidth="2" />
-          <polygon points="32,8 52,18 32,28 12,18" fill="#818cf8" opacity="0.4" />
-          <path d="M16 24 V34 C16 38 48 38 48 34 V24" fill="#312e81" stroke="#818cf8" strokeWidth="2" />
-          <line x1="56" y1="19" x2="56" y2="34" stroke="#fef08a" strokeWidth="2" />
-          <circle cx="56" cy="35" r="2.5" fill="#fde047" />
+        <svg viewBox="0 0 64 48" fill="none" className="w-full h-full">
+          <polygon points="32,4 60,18 32,32 4,18" fill="rgb(var(--a-600))" stroke="rgb(var(--a-400))" strokeWidth="2" />
+          <polygon points="32,8 52,18 32,28 12,18" fill="rgb(var(--a-400))" opacity="0.4" />
+          <path d="M16 24 V34 C16 38 48 38 48 34 V24" fill="rgb(var(--a-800))" stroke="rgb(var(--a-400))" strokeWidth="2" />
+          <line x1="56" y1="19" x2="56" y2="34" stroke="rgb(var(--a-300))" strokeWidth="2" />
+          <circle cx="56" cy="35" r="2.5" fill="rgb(var(--a-400))" />
         </svg>
       </div>
 
@@ -184,36 +181,36 @@ export const StudentBanner: React.FC<{ isHovered?: boolean }> = ({ isHovered }) 
           isHovered ? "scale-105 -translate-y-1" : "scale-100"
         }`}
       >
-        <svg viewBox="0 0 128 96" fill="none" className="w-full h-full drop-shadow-[0_4px_16px_rgba(168,85,247,0.5)]">
+        <svg viewBox="0 0 128 96" fill="none" className="w-full h-full">
           {/* Certificate Paper */}
-          <rect x="4" y="4" width="120" height="88" rx="4" fill="#ffffff" stroke="#93c5fd" strokeWidth="2" />
-          <rect x="8" y="8" width="112" height="80" rx="2" fill="#f8fafc" stroke="#bfdbfe" strokeWidth="1" />
+          <rect x="4" y="4" width="120" height="88" rx="4" fill="rgb(var(--a-50))" stroke="rgb(var(--a-300))" strokeWidth="2" />
+          <rect x="8" y="8" width="112" height="80" rx="2" fill="rgb(var(--a-50))" stroke="rgb(var(--a-200))" strokeWidth="1" />
 
           {/* Header Bar */}
-          <rect x="18" y="16" width="60" height="6" rx="2" fill="#3b82f6" />
-          <rect x="18" y="26" width="40" height="4" rx="1.5" fill="#94a3b8" />
+          <rect x="18" y="16" width="60" height="6" rx="2" fill="rgb(var(--a-500))" />
+          <rect x="18" y="26" width="40" height="4" rx="1.5" fill="rgb(var(--a-400))" />
 
           {/* Body Lines */}
-          <rect x="18" y="38" width="75" height="3" rx="1" fill="#cbd5e1" />
-          <rect x="18" y="45" width="85" height="3" rx="1" fill="#cbd5e1" />
-          <rect x="18" y="52" width="65" height="3" rx="1" fill="#cbd5e1" />
-          <rect x="18" y="59" width="50" height="3" rx="1" fill="#cbd5e1" />
+          <rect x="18" y="38" width="75" height="3" rx="1" fill="rgb(var(--a-300))" />
+          <rect x="18" y="45" width="85" height="3" rx="1" fill="rgb(var(--a-300))" />
+          <rect x="18" y="52" width="65" height="3" rx="1" fill="rgb(var(--a-300))" />
+          <rect x="18" y="59" width="50" height="3" rx="1" fill="rgb(var(--a-300))" />
 
           {/* Signature Line */}
-          <line x1="18" y1="76" x2="45" y2="76" stroke="#64748b" strokeWidth="1.5" />
+          <line x1="18" y1="76" x2="45" y2="76" stroke="rgb(var(--a-600))" strokeWidth="1.5" />
 
           {/* Gold Rosette Ribbon & Seal */}
           <g transform="translate(92, 54)">
-            <circle cx="14" cy="14" r="12" fill="#eab308" stroke="#ca8a04" strokeWidth="1.5" />
-            <circle cx="14" cy="14" r="9" fill="#fef08a" />
-            <polygon points="10,24 8,36 14,32 20,36 18,24" fill="#dc2626" />
-            <polygon points="12,24 10,34 14,31 18,34 16,24" fill="#ef4444" />
+            <circle cx="14" cy="14" r="12" fill="rgb(var(--a-600))" stroke="rgb(var(--a-700))" strokeWidth="1.5" />
+            <circle cx="14" cy="14" r="9" fill="rgb(var(--a-300))" />
+            <polygon points="10,24 8,36 14,32 20,36 18,24" fill="rgb(var(--a-600))" />
+            <polygon points="12,24 10,34 14,31 18,34 16,24" fill="rgb(var(--a-500))" />
           </g>
         </svg>
       </div>
 
       {/* Subtle floating sparkles */}
-      <div className="absolute top-3 left-1/2 w-1.5 h-1.5 bg-yellow-300 rounded-full animate-ping opacity-75" />
+      <div className="absolute top-3 left-1/2 w-1.5 h-1.5 bg-yellow-300 rounded-full opacity-75" />
       <div className="absolute top-10 right-44 w-1 h-1 bg-cyan-300 rounded-full animate-pulse" />
     </div>
   );
@@ -231,13 +228,13 @@ export const AdminBackgroundWatermark: React.FC = () => {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
       {/* Dark deep navy base overlay for light mode */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-900/5 via-indigo-950/10 to-slate-900/5 dark:from-slate-950/40 dark:via-purple-950/20 dark:to-slate-950/40" />
+      <div className="absolute inset-0" />
 
       {/* Blockchain node network SVG */}
       <svg
         viewBox="0 0 900 600"
         fill="none"
-        className="absolute inset-0 w-full h-full opacity-[0.04] dark:opacity-[0.07] text-indigo-600 dark:text-purple-400"
+        className="absolute inset-0 w-full h-full opacity-[0.04] opacity-[0.07] text-purple-400"
         preserveAspectRatio="xMidYMid slice"
       >
         {/* Shield outline - centered large */}
@@ -304,7 +301,7 @@ export const BackgroundWatermark: React.FC<{
             : "opacity-0 scale-95"
         }`}
       >
-        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-blue-500 dark:text-blue-400">
+        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-blue-400">
           {/* Triangular pediment & giant columns */}
           <polygon points="100,160 500,160 300,50" stroke="currentColor" strokeWidth="3" fill="none" opacity="0.4" />
           <circle cx="300" cy="115" r="24" stroke="currentColor" strokeWidth="2" opacity="0.5" />
@@ -327,7 +324,7 @@ export const BackgroundWatermark: React.FC<{
             : "opacity-0 scale-95"
         }`}
       >
-        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-emerald-500 dark:text-emerald-400">
+        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-indigo-400">
           {/* High-rise outlines & antennas */}
           <rect x="180" y="80" width="90" height="300" stroke="currentColor" strokeWidth="3" opacity="0.4" />
           <line x1="225" y1="20" x2="225" y2="80" stroke="currentColor" strokeWidth="3" opacity="0.6" />
@@ -350,7 +347,7 @@ export const BackgroundWatermark: React.FC<{
             : "opacity-0 scale-95"
         }`}
       >
-        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-purple-500 dark:text-purple-400">
+        <svg viewBox="0 0 600 400" fill="none" className="w-full h-full text-purple-400">
           {/* Giant Mortarboard Cap */}
           <polygon points="300,50 480,120 300,190 120,120" stroke="currentColor" strokeWidth="3" opacity="0.5" />
           <path d="M180 150 V200 C180 230 420 230 420 200 V150" stroke="currentColor" strokeWidth="3" opacity="0.4" />

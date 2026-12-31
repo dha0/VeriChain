@@ -848,7 +848,7 @@ export default function UniversityPage() {
 
   return (
     <RoleGuard allowedRoles={["university", "admin"]} portalName="University Authority Portal">
-      <div className="space-y-8 rounded-3xl p-2 sm:p-4 bg-gradient-to-b from-sky-950/20 via-slate-950/60 to-slate-950">
+      <div className="space-y-8 rounded-xl">
         {/* Workflow Process Stepper */}
         <ProcessStepper
           state={stepperState}
@@ -870,7 +870,7 @@ export default function UniversityPage() {
               <Award className="w-3.5 h-3.5" />
               Accredited Credentialing Authority
             </div>
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-white">
+            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-50">
               {currentUnivName}
             </h1>
             <p className="text-xs sm:text-sm text-slate-400">
@@ -884,7 +884,7 @@ export default function UniversityPage() {
               loadAchievements();
             }}
             disabled={isLoading}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-sky-800/40 text-xs text-sky-300 hover:text-white transition-all shadow-md hover:border-sky-500"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900/90 border border-sky-800/40 text-xs text-sky-300 hover:text-slate-50 transition-all shadow-md hover:border-sky-500"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isLoading ? "animate-spin" : ""}`} />
             Sync Ledger
@@ -897,8 +897,8 @@ export default function UniversityPage() {
             onClick={() => setActiveTab("single")}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "single"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-900/60 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <GraduationCap className="w-4 h-4" />
@@ -909,8 +909,8 @@ export default function UniversityPage() {
             onClick={() => setActiveTab("bulk")}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "bulk"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-900/60 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <FileSpreadsheet className="w-4 h-4" />
@@ -921,8 +921,8 @@ export default function UniversityPage() {
             onClick={() => setActiveTab("achievements")}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all relative ${
               activeTab === "achievements"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-900/60 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <ShieldCheck className="w-4 h-4" />
@@ -936,8 +936,8 @@ export default function UniversityPage() {
             onClick={() => setActiveTab("credentials")}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "credentials"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-900/60 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <FileCheck className="w-4 h-4" />
@@ -951,8 +951,8 @@ export default function UniversityPage() {
             }}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center gap-2 transition-all ${
               activeTab === "history"
-                ? "bg-sky-600 text-white shadow-md shadow-sky-600/30"
-                : "bg-slate-900/60 text-slate-400 hover:text-white border border-slate-800"
+                ? "bg-sky-600 text-white shadow-md"
+                : "bg-slate-900/60 text-slate-400 hover:text-slate-50 border border-slate-800"
             }`}
           >
             <Clock className="w-4 h-4" />
@@ -984,8 +984,8 @@ export default function UniversityPage() {
         {activeTab === "single" && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {/* Form 1: Register Single Student */}
-            <div className="glass-panel rounded-3xl p-6 space-y-4 border border-sky-500/20 shadow-xl bg-slate-900/60">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base border-b border-sky-900/30 pb-3">
+            <div className="glass-panel rounded-xl p-6 space-y-4 border border-sky-500/20 bg-slate-900/60">
+              <div className="flex items-center gap-2.5 text-slate-50 font-bold text-base border-b border-sky-900/30 pb-3">
                 <GraduationCap className="w-5 h-5 text-sky-400" />
                 <span>1. Onboard Single Student Identity</span>
               </div>
@@ -1001,7 +1001,7 @@ export default function UniversityPage() {
                       placeholder="Enter Student USN"
                       value={usn}
                       onChange={(e) => setUsn(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500 uppercase font-mono"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500 uppercase font-mono"
                     />
                   </div>
                   <div>
@@ -1014,7 +1014,7 @@ export default function UniversityPage() {
                       placeholder="Enter Student Full Name"
                       value={studentName}
                       onChange={(e) => setStudentName(e.target.value)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500"
                     />
                   </div>
                 </div>
@@ -1029,7 +1029,7 @@ export default function UniversityPage() {
                     placeholder="student@university.edu"
                     value={studentEmail}
                     onChange={(e) => setStudentEmail(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500 font-mono"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500 font-mono"
                   />
                 </div>
 
@@ -1042,7 +1042,7 @@ export default function UniversityPage() {
                     required
                     value={course}
                     onChange={(e) => setCourse(e.target.value)}
-                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500"
+                    className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500"
                   />
                 </div>
 
@@ -1058,7 +1058,7 @@ export default function UniversityPage() {
                       max={2100}
                       value={gradYear}
                       onChange={(e) => setGradYear(Number(e.target.value))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500"
                     />
                   </div>
                   <div>
@@ -1072,7 +1072,7 @@ export default function UniversityPage() {
                       max={100}
                       value={percentage}
                       onChange={(e) => setPercentage(Number(e.target.value))}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500"
                     />
                   </div>
                 </div>
@@ -1080,7 +1080,7 @@ export default function UniversityPage() {
                 <button
                   type="submit"
                   disabled={isRegisteringStudent}
-                  className="w-full bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-sky-600/25 mt-2"
+                  className="w-full bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all mt-2"
                 >
                   {isRegisteringStudent ? "Anchoring on Ethereum Ledger..." : "Register Student Identity"}
                 </button>
@@ -1088,8 +1088,8 @@ export default function UniversityPage() {
             </div>
 
             {/* Form 2: Multi-Document Issuance */}
-            <div className="glass-panel rounded-3xl p-6 space-y-4 border border-sky-500/20 shadow-xl bg-slate-900/60">
-              <div className="flex items-center gap-2.5 text-white font-bold text-base border-b border-sky-900/30 pb-3">
+            <div className="glass-panel rounded-xl p-6 space-y-4 border border-sky-500/20 bg-slate-900/60">
+              <div className="flex items-center gap-2.5 text-slate-50 font-bold text-base border-b border-sky-900/30 pb-3">
                 <FileUp className="w-5 h-5 text-sky-400" />
                 <span>2. Issue Single Academic Document</span>
               </div>
@@ -1110,7 +1110,7 @@ export default function UniversityPage() {
                         const found = students.find((s) => s.usn.toUpperCase() === val.trim());
                         if (found) setSelectedStudentId(String(found.id));
                       }}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500 font-mono uppercase tracking-wider"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500 font-mono uppercase tracking-wider"
                     />
                     {students.length > 0 && (
                       <select
@@ -1135,7 +1135,7 @@ export default function UniversityPage() {
                       const found = students.find((s) => s.usn.toUpperCase() === selectedStudentUsn.trim().toUpperCase());
                       if (found) {
                         return (
-                          <div className="mt-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-[11px] text-emerald-400 flex items-center justify-between">
+                          <div className="mt-1.5 px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/20 text-[11px] text-indigo-400 flex items-center justify-between">
                             <span className="font-semibold">{found.name}</span>
                             <span className="font-mono text-[10px] text-emerald-300">Enrolled ✓</span>
                           </div>
@@ -1152,7 +1152,7 @@ export default function UniversityPage() {
                     <select
                       value={selectedDocType}
                       onChange={(e) => setSelectedDocType(e.target.value as DocumentType)}
-                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white focus:border-sky-500"
+                      className="w-full bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-50 focus:border-sky-500"
                     >
                       {SUPPORTED_DOCUMENT_TYPES.map((dt) => (
                         <option key={dt} value={dt}>
@@ -1173,7 +1173,7 @@ export default function UniversityPage() {
                       accept="application/pdf,image/*,.txt"
                       required
                       onChange={handleFileChange}
-                      className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-white hover:file:bg-sky-500 cursor-pointer"
+                      className="w-full text-xs text-slate-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-sky-600 file:text-slate-50 hover:file:bg-sky-500 cursor-pointer"
                     />
                   </div>
                 </div>
@@ -1193,7 +1193,7 @@ export default function UniversityPage() {
                 <button
                   type="submit"
                   disabled={isIssuingCred || !computedHash}
-                  className="w-full bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all shadow-lg shadow-sky-600/25 mt-1"
+                  className="w-full bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white font-semibold py-2.5 rounded-xl text-xs transition-all mt-1"
                 >
                   {isIssuingCred ? "Uploading to IPFS & Minting Proof..." : "Pin to IPFS & Anchor Credential Proof"}
                 </button>
@@ -1204,11 +1204,11 @@ export default function UniversityPage() {
 
         {/* TAB 3: Multi-Format Student Onboarding (CSV, XLSX, PDF) & Marks Engine */}
         {activeTab === "bulk" && (
-          <div className="glass-panel rounded-3xl p-6 space-y-6 border border-sky-500/20 bg-slate-900/60 shadow-xl">
+          <div className="glass-panel rounded-xl p-6 space-y-6 border border-sky-500/20 bg-slate-900/60">
             {/* Header & Template Download Options */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 border-b border-sky-900/30 pb-4">
               <div className="space-y-1">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <FileSpreadsheet className="w-5 h-5 text-sky-400" />
                   <span>Multi-Format Student Onboarding & Marks Verification</span>
                 </h3>
@@ -1231,7 +1231,7 @@ export default function UniversityPage() {
                 <button
                   type="button"
                   onClick={() => downloadTemplate("xlsx")}
-                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors"
+                  className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-indigo-300 text-xs font-semibold flex items-center gap-1.5 border border-slate-700 transition-colors"
                   title="Download blank Excel XLSX with official headers"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -1241,7 +1241,7 @@ export default function UniversityPage() {
             </div>
 
             {/* File Picker (CSV, XLSX, PDF) */}
-            <div className="border-2 border-dashed border-sky-700/50 hover:border-sky-500 rounded-3xl p-8 text-center bg-slate-950/60 transition-colors">
+            <div className="border-2 border-dashed border-sky-700/50 hover:border-sky-500 rounded-xl p-8 text-center bg-slate-950/60 transition-colors">
               <input
                 type="file"
                 accept=".csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/pdf"
@@ -1255,7 +1255,7 @@ export default function UniversityPage() {
                   <Upload className="w-6 h-6" />
                 </div>
                 <div>
-                  <p className="text-sm font-semibold text-white">
+                  <p className="text-sm font-semibold text-slate-50">
                     {uploadFile ? uploadFile.name : "Select or Drop Student File (CSV, Excel .xlsx, or PDF)"}
                   </p>
                   <p className="text-xs text-slate-400 mt-1">
@@ -1270,10 +1270,10 @@ export default function UniversityPage() {
               <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
                 <div className="p-3 rounded-2xl bg-slate-950/80 border border-slate-800">
                   <span className="text-[10px] text-slate-400 uppercase font-semibold">Total Students</span>
-                  <p className="text-lg font-bold text-white font-mono mt-0.5">{previewSummary.totalStudents}</p>
+                  <p className="text-lg font-bold text-slate-50 font-mono mt-0.5">{previewSummary.totalStudents}</p>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-slate-950/80 border border-emerald-500/30">
+                <div className="p-3 rounded-2xl bg-slate-950/80 border border-indigo-500/30">
                   <span className="text-[10px] text-emerald-400 uppercase font-semibold">Valid Rows</span>
                   <p className="text-lg font-bold text-emerald-300 font-mono mt-0.5">{previewSummary.validCount}</p>
                 </div>
@@ -1363,7 +1363,7 @@ export default function UniversityPage() {
                               type="text"
                               value={r.name}
                               onChange={(e) => handleCellEdit(r.rowId, "name", e.target.value)}
-                              className="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white font-sans w-36"
+                              className="bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-slate-50 font-sans w-36"
                             />
                           </td>
 
@@ -1394,7 +1394,7 @@ export default function UniversityPage() {
                             />
                           </td>
 
-                          <td className="px-3 py-2 text-emerald-400 font-bold">
+                          <td className="px-3 py-2 text-indigo-400 font-bold">
                             {r.computedPercentage}% ({r.computedGrade})
                             {r.subjects && r.subjects.length > 0 && (
                               <span className="block text-[10px] text-slate-400 font-normal">
@@ -1413,7 +1413,7 @@ export default function UniversityPage() {
                             ) : r.isAlreadyRegistered ? (
                               <span className="text-amber-300">Will update student record and write v2 marks.</span>
                             ) : (
-                              <span className="text-emerald-400">Ready for registration.</span>
+                              <span className="text-indigo-400">Ready for registration.</span>
                             )}
                           </td>
                         </tr>
@@ -1437,7 +1437,7 @@ export default function UniversityPage() {
                       </div>
                       <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden">
                         <div
-                          className="bg-gradient-to-r from-sky-500 to-indigo-500 h-full transition-all duration-300"
+                          className="h-full transition-all duration-300 bg-brand-600"
                           style={{
                             width: `${Math.round((confirmProgress.current / confirmProgress.total) * 100)}%`,
                           }}
@@ -1454,7 +1454,7 @@ export default function UniversityPage() {
                         previewRows.filter((r) => r.status !== "error").length === 0
                       }
                       onClick={() => handleConfirmBatch(false)}
-                      className="flex-1 bg-gradient-to-r from-sky-600 via-indigo-600 to-blue-600 hover:from-sky-500 hover:to-blue-500 disabled:opacity-50 text-white font-bold py-3 px-6 rounded-xl text-xs transition-all shadow-lg shadow-sky-600/30 flex items-center justify-center gap-2"
+                      className="flex-1 disabled:opacity-50 text-white font-bold py-3 px-6 rounded-xl text-xs transition-all flex items-center justify-center gap-2 bg-brand-600"
                     >
                       <ShieldCheck className="w-4 h-4" />
                       <span>
@@ -1471,7 +1471,7 @@ export default function UniversityPage() {
                         type="button"
                         disabled={isConfirmingBulk}
                         onClick={() => handleConfirmBatch(true)}
-                        className="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 transition-all shadow-lg shadow-amber-600/20"
+                        className="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-xs flex items-center gap-2 transition-all"
                       >
                         <RefreshCw className="w-3.5 h-3.5" />
                         <span>Retry Failed Rows ({confirmResults.filter((r) => !r.success).length})</span>
@@ -1485,7 +1485,7 @@ export default function UniversityPage() {
             {/* Confirmation Results Audit Log */}
             {confirmResults.length > 0 && (
               <div className="space-y-3 p-4 rounded-2xl bg-slate-950 border border-slate-800">
-                <span className="text-xs font-bold text-white flex items-center gap-2">
+                <span className="text-xs font-bold text-slate-50 flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   Ledger Registration Audit Log ({confirmResults.length} Processed)
                 </span>
@@ -1529,10 +1529,10 @@ export default function UniversityPage() {
 
         {/* TAB 3: Student Achievements & Certificates Legal Review Desk */}
         {activeTab === "achievements" && (
-          <div className="glass-panel rounded-3xl p-6 space-y-4 border border-sky-500/20 bg-slate-900/60 shadow-xl">
+          <div className="glass-panel rounded-xl p-6 space-y-4 border border-sky-500/20 bg-slate-900/60">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-sky-900/30 pb-3">
               <div className="space-y-0.5">
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <ShieldCheck className="w-5 h-5 text-sky-400" />
                   <span>Student Self-Uploaded Achievements Legal Review Desk</span>
                 </h3>
@@ -1564,7 +1564,7 @@ export default function UniversityPage() {
                     {pendingAchievements.map((ach) => (
                       <tr key={ach.achievementId} className="hover:bg-slate-900/50 transition-colors">
                         <td className="px-3 py-3 font-mono font-bold text-sky-300">#{ach.achievementId}</td>
-                        <td className="px-3 py-3 font-semibold text-white">{ach.title}</td>
+                        <td className="px-3 py-3 font-semibold text-slate-50">{ach.title}</td>
                         <td className="px-3 py-3 text-slate-300">{ach.issuerOrg}</td>
                         <td className="px-3 py-3">
                           <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-500/10 text-purple-400 border border-purple-500/30">
@@ -1607,7 +1607,7 @@ export default function UniversityPage() {
                                 onClick={() =>
                                   handleReviewAchievement(ach.achievementId, AchievementStatus.Verified, "Verified Legal")
                                 }
-                                className="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs transition-colors flex items-center gap-1"
+                                className="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-semibold text-xs transition-colors flex items-center gap-1"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>Endorse as Legal</span>
@@ -1638,10 +1638,10 @@ export default function UniversityPage() {
 
         {/* TAB 4: Issued Credentials & Non-Deletable Notice */}
         {activeTab === "credentials" && (
-          <div className="glass-panel rounded-3xl p-6 space-y-4 border border-sky-500/20 shadow-xl bg-slate-900/60">
+          <div className="glass-panel rounded-xl p-6 space-y-4 border border-sky-500/20 bg-slate-900/60">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-sky-900/30 pb-3">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <FileCheck className="w-5 h-5 text-sky-400" />
                   <span>Issued Credentials & Lifecycle Governance ({credentials.length})</span>
                 </h3>
@@ -1706,7 +1706,7 @@ export default function UniversityPage() {
                               href={`/verify/${c.credentialId}`}
                               target="_blank"
                               rel="noreferrer"
-                              className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 font-sans"
+                              className="inline-flex items-center gap-1 text-indigo-400 hover:text-indigo-300 font-sans"
                             >
                               Verify <ExternalLink className="w-3 h-3" />
                             </a>
@@ -1726,10 +1726,10 @@ export default function UniversityPage() {
 
         {/* TAB 6: Student Academic Version History & Report Download */}
         {activeTab === "history" && (
-          <div className="glass-panel rounded-3xl p-6 space-y-6 border border-sky-500/20 shadow-xl bg-slate-900/60">
+          <div className="glass-panel rounded-xl p-6 space-y-6 border border-sky-500/20 bg-slate-900/60">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-b border-sky-900/30 pb-4">
               <div>
-                <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <h3 className="text-base font-bold text-slate-50 flex items-center gap-2">
                   <Clock className="w-5 h-5 text-sky-400" />
                   <span>Student Academic Version History & Official Reports</span>
                 </h3>
@@ -1744,7 +1744,7 @@ export default function UniversityPage() {
                   placeholder="Enter Student USN (e.g. 1RV21CS001)"
                   value={historySearchUsn}
                   onChange={(e) => setHistorySearchUsn(e.target.value)}
-                  className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 font-mono uppercase"
+                  className="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-slate-50 placeholder-slate-500 focus:outline-none focus:border-sky-500 font-mono uppercase"
                 />
                 <button
                   type="button"
@@ -1753,7 +1753,7 @@ export default function UniversityPage() {
                       loadStudentVersions(historySearchUsn.trim().toUpperCase());
                     }
                   }}
-                  className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1 transition-all shadow-md shadow-sky-600/20"
+                  className="px-3 py-1.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold flex items-center gap-1 transition-all shadow-md"
                 >
                   <Search className="w-3.5 h-3.5" />
                   Search
@@ -1767,11 +1767,11 @@ export default function UniversityPage() {
                 <div className="p-4 rounded-2xl bg-slate-950/70 border border-sky-900/40 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="text-sm font-bold text-white">{selectedHistoryStudent.name}</span>
+                      <span className="text-sm font-bold text-slate-50">{selectedHistoryStudent.name}</span>
                       <span className="px-2 py-0.5 rounded-md bg-sky-500/20 border border-sky-500/40 text-sky-300 font-mono text-xs font-bold">
                         {selectedHistoryStudent.usn}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+                      <span className="px-2 py-0.5 rounded-md bg-indigo-500/20 border border-indigo-500/40 text-indigo-300 text-xs font-bold">
                         Active v{selectedHistoryStudent.marksVersion || 1}
                       </span>
                     </div>
@@ -1785,7 +1785,7 @@ export default function UniversityPage() {
                       href={`/api/reports/download?usn=${encodeURIComponent(selectedHistoryStudent.usn)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md shadow-emerald-600/20"
+                      className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md"
                     >
                       <Download className="w-3.5 h-3.5" />
                       Download Latest Official Report
@@ -1837,7 +1837,7 @@ export default function UniversityPage() {
                               <td className="px-3 py-3 font-sans">
                                 {isActive ? (
                                   <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-pulse" />
                                     Active
                                   </span>
                                 ) : (
@@ -1849,7 +1849,7 @@ export default function UniversityPage() {
                               <td className="px-3 py-3 font-sans text-slate-300">
                                 {v.totalMarks} / {v.maxTotalMarks}
                               </td>
-                              <td className="px-3 py-3 font-sans font-bold text-emerald-400">
+                              <td className="px-3 py-3 font-sans font-bold text-indigo-400">
                                 {Number(v.percentage || 0).toFixed(2)}%
                               </td>
                               <td className="px-3 py-3 text-cyan-300 max-w-xs truncate" title={v.marksHash}>
@@ -1917,7 +1917,7 @@ export default function UniversityPage() {
                         {historyStudents.map((s) => (
                           <tr key={s.id || s.usn} className="hover:bg-slate-900/50 transition-colors">
                             <td className="px-3 py-3 font-bold text-sky-300">{s.usn}</td>
-                            <td className="px-3 py-3 font-sans text-white font-medium">{s.name}</td>
+                            <td className="px-3 py-3 font-sans text-slate-50 font-medium">{s.name}</td>
                             <td className="px-3 py-3 font-sans text-slate-400">{s.email}</td>
                             <td className="px-3 py-3 font-sans text-slate-300">{s.course}</td>
                             <td className="px-3 py-3 font-sans">
@@ -1925,14 +1925,14 @@ export default function UniversityPage() {
                                 v{s.marksVersion || 1}
                               </span>
                             </td>
-                            <td className="px-3 py-3 font-sans font-bold text-emerald-400">
+                            <td className="px-3 py-3 font-sans font-bold text-indigo-400">
                               {Number(s.percentage || 0).toFixed(2)}%
                             </td>
                             <td className="px-3 py-3 font-sans">
                               <button
                                 type="button"
                                 onClick={() => loadStudentVersions(s.usn)}
-                                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-all shadow-md shadow-sky-600/20"
+                                className="inline-flex items-center gap-1 px-3 py-1 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold transition-all shadow-md"
                               >
                                 <Clock className="w-3 h-3" />
                                 Inspect History

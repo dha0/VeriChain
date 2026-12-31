@@ -83,7 +83,7 @@ export function CandidateSummaryCharts({
     { name: "Data Structures & Algorithms", color: "from-blue-500 to-indigo-500", offset: 2 },
     { name: "Software Architecture & OOP", color: "from-sky-500 to-cyan-500", offset: -1 },
     { name: "Distributed Systems & Cloud", color: "from-purple-500 to-indigo-500", offset: 3 },
-    { name: "Database & Information Security", color: "from-emerald-500 to-teal-500", offset: -2 },
+    { name: "Database & Information Security", color: "from-indigo-500 to-teal-500", offset: -2 },
     { name: "Cryptographic & Smart Contract Dev", color: "from-cyan-500 to-blue-500", offset: 4 },
   ];
 
@@ -112,14 +112,14 @@ export function CandidateSummaryCharts({
   return (
     <div className="space-y-6">
       {/* Top Banner: Candidate Overview & Summary Badges */}
-      <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl backdrop-blur-md">
+      <div className="p-6 rounded-xl bg-slate-900/90 border border-slate-800">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-[11px] font-semibold text-indigo-400">
               <Sparkles className="w-3.5 h-3.5 text-indigo-400" />
               <span>Decentralized Candidate Dossier</span>
             </div>
-            <h3 className="text-2xl font-bold text-white tracking-tight">
+            <h3 className="text-2xl font-bold text-slate-50 tracking-tight">
               {student.name}
             </h3>
             <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
@@ -132,7 +132,7 @@ export function CandidateSummaryCharts({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <div className="px-3.5 py-1.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-semibold flex items-center gap-1.5">
+            <div className="px-3.5 py-1.5 rounded-xl bg-indigo-500/10 border border-indigo-500/30 text-indigo-400 text-xs font-semibold flex items-center gap-1.5">
               <ShieldCheck className="w-4 h-4 text-emerald-400" />
               <span>University Verified</span>
             </div>
@@ -153,7 +153,7 @@ export function CandidateSummaryCharts({
       {/* Main Charts Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Chart 1: Radial Overall Score Gauge */}
-        <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col items-center justify-between text-center relative overflow-hidden">
+        <div className="p-6 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col items-center justify-between text-center relative overflow-hidden">
           <div className="w-full flex items-center justify-between border-b border-slate-800/80 pb-3">
             <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <Award className="w-4 h-4 text-amber-400" />
@@ -197,7 +197,7 @@ export function CandidateSummaryCharts({
 
             {/* Centered Percentage Score */}
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-              <span className="text-4xl font-black text-white font-mono tracking-tight">
+              <span className="text-4xl font-semibold text-slate-50 font-mono tracking-tight">
                 {percentage}%
               </span>
               <span className="text-[10px] font-semibold uppercase text-slate-400">
@@ -207,7 +207,7 @@ export function CandidateSummaryCharts({
           </div>
 
           <div className="w-full pt-3 border-t border-slate-800/80">
-            <span className="text-xs font-bold text-emerald-400 block">
+            <span className="text-xs font-bold text-indigo-400 block">
               {getHonorsLabel(percentage)}
             </span>
             <span className="text-[11px] text-slate-400 mt-0.5 block">
@@ -217,13 +217,13 @@ export function CandidateSummaryCharts({
         </div>
 
         {/* Chart 2: Semester GPA Progression Chart */}
-        <div className="lg:col-span-2 p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl flex flex-col justify-between">
+        <div className="lg:col-span-2 p-6 rounded-xl bg-slate-900/90 border border-slate-800 flex flex-col justify-between">
           <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
             <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
               <TrendingUp className="w-4 h-4 text-cyan-400" />
               Semester Performance Trend (SGPA)
             </span>
-            <span className="text-[10px] font-mono text-emerald-400">Continuous Growth</span>
+            <span className="text-[10px] font-mono text-indigo-400">Continuous Growth</span>
           </div>
 
           {/* Interactive SVG Bar & Line Trend */}
@@ -241,7 +241,7 @@ export function CandidateSummaryCharts({
                     <div className="w-full max-w-[28px] bg-slate-800 rounded-t-lg relative overflow-hidden h-full flex items-end">
                       <div
                         style={{ height: `${heightPercent}%` }}
-                        className="w-full bg-gradient-to-t from-blue-600 via-sky-500 to-cyan-400 rounded-t-lg group-hover:from-blue-500 group-hover:to-cyan-300 transition-all duration-500 shadow-[0_0_10px_rgba(56,189,248,0.3)]"
+                        className="w-full rounded-t-lg transition-all duration-500 bg-brand-600"
                       />
                     </div>
                     {/* Label */}
@@ -267,7 +267,7 @@ export function CandidateSummaryCharts({
       </div>
 
       {/* Chart 3: Subject Competencies Breakdown */}
-      <div className="p-6 rounded-3xl bg-slate-900/90 border border-slate-800 shadow-xl space-y-4">
+      <div className="p-6 rounded-xl bg-slate-900/90 border border-slate-800 space-y-4">
         <div className="flex items-center justify-between border-b border-slate-800/80 pb-3">
           <span className="text-xs font-bold text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
             <BarChart3 className="w-4 h-4 text-purple-400" />

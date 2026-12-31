@@ -18,7 +18,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
-      <body className="bg-slate-50 dark:bg-[#060b18] text-slate-900 dark:text-slate-100 flex flex-col min-h-screen selection:bg-blue-600 selection:text-white antialiased transition-colors duration-500">
+      <body className="bg-slate-950 text-slate-100 flex flex-col min-h-screen selection:bg-blue-600 selection:text-slate-50 antialiased transition-colors duration-500">
         <ThemeProvider>
           <AuthProvider>
             <Navbar />
